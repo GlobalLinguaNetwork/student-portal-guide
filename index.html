@@ -409,13 +409,13 @@ footer span { color: var(--gold); }
 <!-- TOC NAV -->
 <nav class="toc-wrap" id="toc">
   <div class="toc-inner">
-    <button class="toc-btn active" onclick="scrollTo('sec-start')">🏠 はじめに</button>
-    <button class="toc-btn" onclick="scrollTo('sec-portal')">📖 ポータル</button>
-    <button class="toc-btn" onclick="scrollTo('sec-study')">📚 多読・多聴</button>
-    <button class="toc-btn" onclick="scrollTo('sec-vocab')">⚡ 語彙・文法</button>
-    <button class="toc-btn" onclick="scrollTo('sec-mgmt')">📊 学習管理</button>
-    <button class="toc-btn" onclick="scrollTo('sec-scores')">📝 成績記録</button>
-    <button class="toc-btn" onclick="scrollTo('sec-faq')">❓ よくある質問</button>
+    <button class="toc-btn active" onclick="scrollToSection('sec-start')">🏠 はじめに</button>
+    <button class="toc-btn" onclick="scrollToSection('sec-portal')">📖 ポータル</button>
+    <button class="toc-btn" onclick="scrollToSection('sec-study')">📚 多読・多聴</button>
+    <button class="toc-btn" onclick="scrollToSection('sec-vocab')">⚡ 語彙・文法</button>
+    <button class="toc-btn" onclick="scrollToSection('sec-mgmt')">📊 学習管理</button>
+    <button class="toc-btn" onclick="scrollToSection('sec-scores')">📝 成績記録</button>
+    <button class="toc-btn" onclick="scrollToSection('sec-faq')">❓ よくある質問</button>
   </div>
 </nav>
 
@@ -996,7 +996,7 @@ footer span { color: var(--gold); }
 
 <script>
 // TOC アクティブ連動
-var sections = ['sec-start','sec-portal','sec-study','sec-vocab','sec-mgmt','sec-scores','sec-faq'];
+var sections =['sec-start','sec-portal','sec-study','sec-vocab','sec-mgmt','sec-scores','sec-faq'];
 var tocBtns  = document.querySelectorAll('.toc-btn');
 
 function updateToc() {
@@ -1006,16 +1006,24 @@ function updateToc() {
     var el = document.getElementById(id);
     if (el && el.offsetTop <= scrollY) active = i;
   });
+  
   tocBtns.forEach(function(b, i) {
-    b.classList.toggle('active', i === active);
+    var isActive = (i === active);
+    b.classList.toggle('active', isActive);
+    
+    // 【追加】アクティブなボタンが画面外にある場合、自動で横スクロールして見せる
+    if (isActive && typeof b.scrollIntoView === 'function') {
+      b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
   });
+  
   // back to top
   document.getElementById('btt').classList.toggle('show', window.scrollY > 400);
 }
 window.addEventListener('scroll', updateToc, { passive: true });
 
 // スムーズスクロール（TOCクリック）
-function scrollTo(id) {
+function scrollToSection(id) {
   var el = document.getElementById(id);
   if (!el) return;
   var y = el.getBoundingClientRect().top + window.scrollY - 70;
