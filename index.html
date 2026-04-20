@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使い方マニュアル — Academic Learning Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #0c2340;
+  --blue:    #0b4f8a;
+  --accent:  #1a7fd4;
+  --gold:    #c89a2e;
+  --gold-lt: #f5e6b8;
+  --teal:    #0097a7;
+  --bg:      #f4f7fb;
+  --surface: #ffffff;
+  --border:  #dce8f4;
+  --text:    #1a2535;
+  --muted:   #5c6e82;
+  --green:   #2e7d32;
+  --green-bg:#e8f5e9;
+  --radius:  14px;
+  --shadow:  0 2px 16px rgba(11,79,138,.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', 'Noto Sans JP', -apple-system, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  padding-bottom: 80px;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  padding: 36px 24px 28px;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 90% at 95% 50%, rgba(26,127,212,.20) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 70% at 5%  80%, rgba(200,154,46,.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.header-inner { max-width: 800px; margin: auto; position: relative; }
+.portal-label {
+  font-size: .72rem; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+}
+header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 400; color: #fff; line-height: 1.2;
+}
+header h1 em { font-style: italic; color: #a8cef0; }
+.header-sub { margin-top: 8px; font-size: .88rem; color: #8db5d8; }
+.header-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.hpill {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: .75rem; color: #c8ddf0;
+}
+
+/* ── TOC ── */
+.toc-wrap {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(11,79,138,.07);
+}
+.toc-inner {
+  max-width: 800px; margin: auto;
+  display: flex; gap: 0; overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.toc-inner::-webkit-scrollbar { display: none; }
+.toc-btn {
+  flex-shrink: 0;
+  padding: 14px 16px;
+  font-size: .78rem; font-weight: 500;
+  color: var(--muted); background: none; border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: color .18s, border-color .18s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.toc-btn:hover { color: var(--accent); }
+.toc-btn.active { color: var(--navy); border-bottom-color: var(--gold); font-weight: 600; }
+
+/* ── MAIN ── */
+main { max-width: 800px; margin: 32px auto 0; padding: 0 16px; }
+
+/* ── SECTION ── */
+.section { margin-bottom: 40px; }
+.section-head {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+.section-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.icon-portal  { background: #e5f3ff; }
+.icon-study   { background: #fff4ce; }
+.icon-vocab   { background: #fce8ff; }
+.icon-mgmt    { background: #e8f5e9; }
+.icon-scores  { background: #fce4ec; }
+
+.section-label {
+  font-size: .65rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted);
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem; font-weight: 400;
+  color: var(--navy); line-height: 1.3;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.card-header {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.card-header-icon {
+  font-size: 1rem; flex-shrink: 0;
+}
+.card-header-title {
+  font-size: .88rem; font-weight: 600;
+  color: var(--navy);
+}
+.card-body { padding: 16px 18px; }
+
+/* ── STEP LIST ── */
+.step-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.step-item { display: flex; gap: 14px; align-items: flex-start; }
+.step-num {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  background: var(--blue); color: #fff;
+  border-radius: 50%;
+  font-size: .78rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 2px;
+}
+.step-content { flex: 1; }
+.step-title { font-weight: 600; font-size: .92rem; color: var(--navy); margin-bottom: 3px; }
+.step-desc { font-size: .84rem; color: var(--muted); line-height: 1.7; }
+
+/* ── HIGHLIGHT BOX ── */
+.hl-box {
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  font-size: .85rem;
+  line-height: 1.75;
+}
+.hl-blue  { background: #e8f3fd; border-left: 4px solid var(--accent); color: #1a3550; }
+.hl-gold  { background: #fdf6e0; border-left: 4px solid var(--gold);   color: #5a4000; }
+.hl-green { background: var(--green-bg); border-left: 4px solid var(--green); color: #1b4020; }
+.hl-box strong { display: block; margin-bottom: 4px; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+
+/* ── MATERIAL CARDS ── */
+.mat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.mat-card {
+  background: #f0f6ff;
+  border: 1px solid #cce0f5;
+  border-radius: 10px;
+  padding: 14px;
+}
+.mat-card.warm {
+  background: #fffbf0;
+  border-color: #f0dca8;
+}
+.mat-card-name { font-weight: 600; font-size: .88rem; color: var(--navy); margin-bottom: 4px; }
+.mat-card-meta { font-size: .75rem; color: var(--muted); margin-bottom: 6px; }
+.mat-card-words {
+  display: inline-block;
+  font-size: .72rem; font-weight: 500;
+  color: var(--accent); background: rgba(26,127,212,.1);
+  padding: 2px 8px; border-radius: 4px;
+}
+.mat-card.warm .mat-card-words { color: #8a6200; background: rgba(200,154,46,.15); }
+
+/* ── BADGE GRID ── */
+.badge-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge {
+  padding: 5px 14px; border-radius: 20px;
+  font-size: .78rem; font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface); color: var(--muted);
+}
+
+/* ── SCORE BADGE ── */
+.score-rank-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px; margin-top: 8px;
+}
+.rank-card {
+  border-radius: 8px; padding: 10px 6px;
+  text-align: center; border: 1px solid;
+}
+.rank-label { font-size: .72rem; font-weight: 700; }
+.rank-range { font-size: .65rem; margin-top: 2px; }
+.rank-s { background: #e8f5e9; border-color: #a5d6a7; color: var(--green); }
+.rank-a { background: #e3f2fd; border-color: #90caf9; color: #1565c0; }
+.rank-b { background: #fff9c4; border-color: #fff176; color: #827717; }
+.rank-c { background: #fff3e0; border-color: #ffcc80; color: #e65100; }
+.rank-d { background: #fce4ec; border-color: #f48fb1; color: #c62828; }
+
+/* ── FLOW BAND ── */
+.flow-band {
+  background: linear-gradient(135deg, #e8f1fb, #f0f6ff);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.flow-title {
+  font-size: .68rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 12px;
+}
+.flow-steps {
+  display: flex; flex-wrap: wrap;
+  gap: 6px; align-items: center;
+}
+.flow-step { display: flex; align-items: center; gap: 8px; }
+.fnum {
+  width: 24px; height: 24px;
+  background: var(--blue); color: #fff;
+  border-radius: 50%; font-size: .72rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.ftext { font-size: .82rem; }
+.farrow { color: #b0c4d8; padding: 0 4px; }
+
+/* ── INLINE ICON TAG ── */
+.itag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 5px; padding: 1px 8px;
+  font-size: .78rem; font-weight: 600; color: var(--navy);
+  white-space: nowrap;
+}
+.itag.gold { background: #fdf6e0; border-color: #e6cc7a; color: #7a5500; }
+.itag.green { background: var(--green-bg); border-color: #a5d6a7; color: var(--green); }
+.itag.blue  { background: #e5f3ff; border-color: #90caf9; color: var(--blue); }
+
+/* ── TABLE ── */
+.info-table {
+  width: 100%; border-collapse: collapse;
+  font-size: .83rem;
+}
+.info-table th {
+  text-align: left; padding: 8px 12px;
+  background: var(--bg); border-bottom: 2px solid var(--border);
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted);
+}
+.info-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #eef3f9;
+  vertical-align: top;
+  line-height: 1.65;
+}
+.info-table tr:last-child td { border-bottom: none; }
+.info-table tr:hover td { background: #f8fbff; }
+.info-table td:first-child { font-weight: 600; white-space: nowrap; color: var(--navy); }
+
+/* ── FAQ ── */
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.faq-q {
+  width: 100%; text-align: left;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: none; cursor: pointer;
+  font-family: inherit; font-size: .88rem; font-weight: 600;
+  color: var(--navy);
+  display: flex; align-items: center; gap: 10px;
+  transition: background .15s;
+}
+.faq-q:hover { background: #f0f6ff; }
+.faq-q::before { content: 'Q'; color: var(--accent); font-size: .8rem; font-weight: 700; flex-shrink: 0; }
+.faq-q .faq-arrow { margin-left: auto; color: var(--muted); font-size: .8rem; transition: transform .2s; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+.faq-a {
+  display: none;
+  padding: 0 16px 14px 38px;
+  font-size: .85rem; color: var(--muted); line-height: 1.75;
+  background: var(--surface);
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ── TOAST NOTICE ── */
+.notice {
+  background: var(--navy);
+  border-radius: 10px;
+  padding: 16px 18px;
+  color: #c8ddf0;
+  font-size: .85rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.notice strong { color: var(--gold); display: block; margin-bottom: 4px; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ── BACK TO TOP ── */
+#btt {
+  position: fixed; bottom: 28px; right: 20px;
+  width: 44px; height: 44px;
+  background: var(--blue); color: #fff;
+  border: none; border-radius: 50%;
+  font-size: 1.1rem; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(11,79,138,.30);
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  z-index: 200;
+}
+#btt.show { opacity: 1; pointer-events: all; }
+#btt:hover { transform: translateY(-3px); }
+
+/* ── FOOTER ── */
+footer {
+  margin-top: 60px; text-align: center;
+  font-size: .75rem; color: var(--muted);
+  padding: 0 16px;
+}
+footer span { color: var(--gold); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .mat-grid { grid-template-columns: 1fr; }
+  .score-rank-grid { grid-template-columns: repeat(3, 1fr); }
+  .flow-steps .farrow { display: none; }
+  .flow-step { width: 100%; }
+  .toc-btn { padding: 12px 12px; font-size: .75rem; }
+  .info-table td:first-child { white-space: normal; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.section { animation: fadeUp .45s ease both; }
+.section:nth-child(1) { animation-delay: .05s; }
+.section:nth-child(2) { animation-delay: .12s; }
+.section:nth-child(3) { animation-delay: .18s; }
+.section:nth-child(4) { animation-delay: .24s; }
+.section:nth-child(5) { animation-delay: .30s; }
+.section:nth-child(6) { animation-delay: .36s; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="portal-label">Global Lingua Network &nbsp;/&nbsp; Student Guide</div>
+    <h1>使い方 <em>マニュアル</em></h1>
+    <p class="header-sub">Academic Learning Portal — 生徒向け操作ガイド</p>
+    <div class="header-pills">
+      <span class="hpill">📱 スマホ対応</span>
+      <span class="hpill">💻 PC・タブレット対応</span>
+      <span class="hpill">🌐 ブラウザで動作</span>
+    </div>
+  </div>
+</header>
+
+<!-- TOC NAV -->
+<nav class="toc-wrap" id="toc">
+  <div class="toc-inner">
+    <button class="toc-btn active" onclick="scrollTo('sec-start')">🏠 はじめに</button>
+    <button class="toc-btn" onclick="scrollTo('sec-portal')">📖 ポータル</button>
+    <button class="toc-btn" onclick="scrollTo('sec-study')">📚 多読・多聴</button>
+    <button class="toc-btn" onclick="scrollTo('sec-vocab')">⚡ 語彙・文法</button>
+    <button class="toc-btn" onclick="scrollTo('sec-mgmt')">📊 学習管理</button>
+    <button class="toc-btn" onclick="scrollTo('sec-scores')">📝 成績記録</button>
+    <button class="toc-btn" onclick="scrollTo('sec-faq')">❓ よくある質問</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ════ 0. はじめに ════ -->
+<section class="section" id="sec-start">
+  <div class="section-head">
+    <div class="section-icon icon-portal">🏠</div>
+    <div>
+      <div class="section-label">Getting Started</div>
+      <div class="section-title">はじめに — このポータルについて</div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>📌 このマニュアルについて</strong>
+    このマニュアルは Academic Learning Portal の操作方法をまとめたものです。
+    自宅での学習記録・教材へのアクセス・成績管理の3つの機能を説明しています。
+    困ったときはまず「よくある質問」を確認してください。
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">🎯</div>
+      <div class="card-header-title">このポータルでできること</div>
+    </div>
+    <div class="card-body">
+      <table class="info-table">
+        <thead><tr><th>機能</th><th>説明</th></tr></thead>
+        <tbody>
+          <tr><td>📖 多読・多聴</td><td>英語教材（VOA・TED・ESL Lab など）を開いて学習し、記録を送信する</td></tr>
+          <tr><td>⚡ 語彙・文法</td><td>自作の単語帳・文法アプリを開いて学習する（記録は自動送信）</td></tr>
+          <tr><td>📈 進捗確認</td><td>自分の累計語数・週別グラフ・タスク別割合を確認する</td></tr>
+          <tr><td>☁️ OneDrive</td><td>先生から配布された資料・添削ファイルにアクセスする</td></tr>
+          <tr><td>📝 成績記録</td><td>定期テストや模試の点数を記録して、グラフで推移を確認する</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="flow-band">
+    <div class="flow-title">毎日の学習フロー</div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="fnum">1</div><div class="ftext">Student ID を入力</div></div>
+      <div class="farrow">›</div>
+      <div class="flow-step"><div class="fnum">2</div><div class="ftext">教材の「▶ 開始」を押す</div></div>
+      <div class="farrow">›</div>
+      <div class="flow-step"><div class="fnum">3</div><div class="ftext">学習する</div></div>
+      <div class="farrow">›</div>
+      <div class="flow-step"><div class="fnum">4</div><div class="ftext">「■ 完了記録」を押す</div></div>
+      <div class="farrow">›</div>
+      <div class="flow-step"><div class="fnum">5</div><div class="ftext">記録が自動送信される</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 1. ポータルの使い方 ════ -->
+<section class="section" id="sec-portal">
+  <div class="section-head">
+    <div class="section-icon icon-portal">📱</div>
+    <div>
+      <div class="section-label">Section 01 — Portal</div>
+      <div class="section-title">ポータルの基本操作</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">🔑</div>
+      <div class="card-header-title">Student ID の入力</div>
+    </div>
+    <div class="card-body">
+      <ol class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">ページを開く</div>
+            <div class="step-desc">先生から共有されたURLをブラウザで開いてください。<br>ホーム画面に追加しておくと次回から素早くアクセスできます。</div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">IDを入力する</div>
+            <div class="step-desc">ページ上部の <span class="itag">Student ID</span> 欄に、先生から受け取ったIDを入力してください。<br>自動で大文字に変換されます。</div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">IDが認識されたか確認する</div>
+            <div class="step-desc">入力欄が<strong>金色のボーダー</strong>に変わればOKです。<br>赤いボーダーのときはIDを確認し直してください。</div>
+          </div>
+        </li>
+      </ol>
+      <div class="hl-gold" style="margin-top:14px">
+        <strong>💡 ポイント</strong>
+        IDはURLに <code>?id=あなたのID</code> として記録されています。<br>
+        先生から渡されたURLをブックマークすると、次回から入力を省略できます。
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">📡</div>
+      <div class="card-header-title">送信ステータスの見かた</div>
+    </div>
+    <div class="card-body">
+      <table class="info-table">
+        <thead><tr><th>表示</th><th>意味</th></tr></thead>
+        <tbody>
+          <tr><td>🟢 緑ドット（点滅）</td><td>記録を送信中、または直前に送信が完了した状態</td></tr>
+          <tr><td>⚫ グレードット</td><td>待機中（操作していない状態）</td></tr>
+          <tr><td>✅ 画面下のポップアップ</td><td>記録が正常に送信されたときに3秒間表示されます</td></tr>
+          <tr><td>✓ 記録済バッジ（緑枠）</td><td>教材カードが緑色になると、その教材の送信が完了しています</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 2. 多読・多聴 ════ -->
+<section class="section" id="sec-study">
+  <div class="section-head">
+    <div class="section-icon icon-study">📖</div>
+    <div>
+      <div class="section-label">Section 02 — Reading &amp; Listening</div>
+      <div class="section-title">多読・多聴 &amp; リスニング教材の使い方</div>
+    </div>
+  </div>
+
+  <div class="hl-blue">
+    <strong>📌 このセクションの目標</strong>
+    毎日1本以上の英語記事・動画を読んで（聴いて）、記録を送信してください。<br>
+    完了時に学習した記事のタイトルを入力することで、振り返りに使えます。
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">▶</div>
+      <div class="card-header-title">学習の記録手順</div>
+    </div>
+    <div class="card-body">
+      <ol class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">「▶ 開始」ボタンを押す</div>
+            <div class="step-desc">ボタンが <span class="itag">⏳ 進行中</span> に変わり、学習サイトが新しいタブで開きます。<br>同時に「開始」の記録が自動で送信されます。</div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">記事や動画を学習する</div>
+            <div class="step-desc">開いたサイトで1本分の記事・動画を学習してください。<br>ポータルのタブは開いたままにしておいてください。</div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">ポータルに戻って「■ 完了記録」を押す</div>
+            <div class="step-desc">完了ボタンを押すと、タイトル入力のダイアログが表示されます。<br>学習した記事のタイトルまたはURLを入力してOKを押してください。</div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">送信完了を確認する</div>
+            <div class="step-desc">画面下部に <span class="itag green">✅ 学習記録を送信しました</span> と表示されればOKです。<br>カードの枠が緑になり「✓ 記録済」バッジが表示されます。</div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">📚</div>
+      <div class="card-header-title">利用できる教材一覧</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:.82rem; color:var(--muted); margin-bottom:12px">多読・多聴（毎日1本以上）</p>
+      <div class="mat-grid" style="margin-bottom:16px">
+        <div class="mat-card">
+          <div class="mat-card-name">📡 VOA Learning English</div>
+          <div class="mat-card-meta">共通テスト準備レベル</div>
+          <div class="mat-card-words">≈ 820 語</div>
+        </div>
+        <div class="mat-card">
+          <div class="mat-card-name">📰 News in Levels</div>
+          <div class="mat-card-meta">Level 1 のみ使用</div>
+          <div class="mat-card-words">≈ 600 語</div>
+        </div>
+        <div class="mat-card">
+          <div class="mat-card-name">🔬 Science News</div>
+          <div class="mat-card-meta">二次・英検準1レベル</div>
+          <div class="mat-card-words">≈ 1,600 語</div>
+        </div>
+        <div class="mat-card">
+          <div class="mat-card-name">🎤 TED Talks</div>
+          <div class="mat-card-meta">上級者向け</div>
+          <div class="mat-card-words">≈ 2,500 語</div>
+        </div>
+      </div>
+      <p style="font-size:.82rem; color:var(--muted); margin-bottom:12px">リスニング精聴トレーニング</p>
+      <div class="mat-grid">
+        <div class="mat-card">
+          <div class="mat-card-name">🎧 ESL Lab</div>
+          <div class="mat-card-meta">レベル別リスニング</div>
+          <div class="mat-card-words">≈ 450 語</div>
+        </div>
+        <div class="mat-card">
+          <div class="mat-card-name">🌍 elllo</div>
+          <div class="mat-card-meta">多国籍アクセント対応</div>
+          <div class="mat-card-words">≈ 500 語</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 3. 語彙・文法アプリ ════ -->
+<section class="section" id="sec-vocab">
+  <div class="section-head">
+    <div class="section-icon icon-vocab">⚡</div>
+    <div>
+      <div class="section-label">Section 03 — Vocab &amp; Grammar</div>
+      <div class="section-title">語彙・文法アプリの使い方</div>
+    </div>
+  </div>
+
+  <div class="hl-gold">
+    <strong>✨ 自動記録について</strong>
+    語彙・文法アプリはアプリ内で学習を完了すると、ポータルに自動で記録が送られます。<br>
+    自動記録されない場合のみ「手動で完了記録」ボタンを押してください。
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">📋</div>
+      <div class="card-header-title">利用できるアプリ</div>
+    </div>
+    <div class="card-body">
+      <div class="mat-grid">
+        <div class="mat-card warm">
+          <div class="mat-card-name">📋 シス単例文リスト</div>
+          <div class="mat-card-meta">スマホ最適化版</div>
+          <div class="mat-card-words">≈ 1,200 語</div>
+        </div>
+        <div class="mat-card warm">
+          <div class="mat-card-name">⚡ Vocab Master</div>
+          <div class="mat-card-meta">単語帳 + Target</div>
+          <div class="mat-card-words">≈ 600 語</div>
+        </div>
+        <div class="mat-card warm">
+          <div class="mat-card-name">✏️ 文法プリント</div>
+          <div class="mat-card-meta">スマホ最適化版</div>
+          <div class="mat-card-words">≈ 1,200 語</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">🔄</div>
+      <div class="card-header-title">アプリの操作手順</div>
+    </div>
+    <div class="card-body">
+      <ol class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">「▶ 開始」を押す</div>
+            <div class="step-desc">アプリが新しいタブで開きます。ポータルのタブは開いたままにしてください。</div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">アプリ内で学習を完了する</div>
+            <div class="step-desc">アプリの指示に従って学習してください。完了すると自動でポータルに記録が送られます。</div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">自動記録されない場合は手動で完了記録</div>
+            <div class="step-desc">ポータルに戻ったときに <span class="itag">✅ 手動で完了記録</span> ボタンが表示されています。<br>自動送信されていなければこちらを押してください。</div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 4. 学習管理メニュー ════ -->
+<section class="section" id="sec-mgmt">
+  <div class="section-head">
+    <div class="section-icon icon-mgmt">📊</div>
+    <div>
+      <div class="section-label">Section 04 — Management</div>
+      <div class="section-title">学習管理メニューの使い方</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">📈</div>
+      <div class="card-header-title">自宅学習の進捗確認（ダッシュボード）</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:.85rem; margin-bottom:14px; color:var(--muted)">「📈 自宅学習の進捗確認」ボタンを押すと、個人ダッシュボードが開きます。</p>
+      <table class="info-table">
+        <thead><tr><th>コンポーネント</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>🎯 達成ゲージ</td><td>100万語に対する累計語数の達成率（%）をアニメーションで表示</td></tr>
+          <tr><td>累計語数</td><td>記録された語数の合計</td></tr>
+          <tr><td>残り語数</td><td>ゴールまであと何語か</td></tr>
+          <tr><td>必要語数/日</td><td>ゴール日までに毎日何語読めばいいか</td></tr>
+          <tr><td>📊 週別グラフ</td><td>週単位の語数推移を棒グラフで表示</td></tr>
+          <tr><td>🥧 タスク別内訳</td><td>どの教材を何語読んだかをドーナツグラフで表示</td></tr>
+          <tr><td>📋 直近のログ</td><td>最近の学習記録の一覧（日付・タスク・語数・時間）</td></tr>
+        </tbody>
+      </table>
+      <div class="hl-blue" style="margin-top:12px">
+        <strong>💡 データが反映されるタイミング</strong>
+        ダッシュボードのデータはリアルタイムではなく、先生が設定したタイミングで更新されます。
+        直前の記録がすぐ反映されない場合でも、次回確認時には表示されます。
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">☁️</div>
+      <div class="card-header-title">OneDrive 資料</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:.85rem; color:var(--muted); line-height:1.75">
+        「☁️ OneDrive 資料」ボタンを押すと、あなた専用のOneDriveフォルダが開きます。<br>
+        先生からの<strong>添削済みファイル・配布プリント・学習計画表</strong>がここに保存されています。<br><br>
+        フォルダのURLが未設定の場合は「まだ準備されていません」と表示されます。<br>
+        その場合は先生に確認してください。
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">📋</div>
+      <div class="card-header-title">本日の進行ログ</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:.85rem; color:var(--muted); line-height:1.75">
+        ページ下部の「本日の進行ログ」には、その日に操作したすべての記録が時系列で表示されます。<br>
+        ログはページを閉じるまで保持されます（ページを閉じるとリセットされます）。<br><br>
+        表示例：<br>
+        <code style="font-size:.8rem; background:#f0f6ff; padding:4px 8px; border-radius:4px; display:inline-block; margin-top:4px">14:32　[Reading] 【完了】VOA Article　[AI and the Future]　12分</code>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 5. 成績記録ツール ════ -->
+<section class="section" id="sec-scores">
+  <div class="section-head">
+    <div class="section-icon icon-scores">📝</div>
+    <div>
+      <div class="section-label">Section 05 — Score Tracker</div>
+      <div class="section-title">成績記録ツールの使い方</div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>🔒 データの保存について</strong>
+    成績記録ツールのデータはお使いの端末のブラウザに保存されます。
+    ブラウザの「キャッシュ・履歴の削除」を行うとデータが消えるため、注意してください。
+    また、シークレットモードではブラウザを閉じるとデータが消えます。
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">✏️</div>
+      <div class="card-header-title">成績の入力手順（定期テスト）</div>
+    </div>
+    <div class="card-body">
+      <ol class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">「📝 定期テスト」タブを選択する</div>
+            <div class="step-desc">ページ上部のタブから「📝 定期テスト」を選択してください。</div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">試験名・日付・学年を入力する</div>
+            <div class="step-desc">「1学期中間考査」などをプルダウンから選択します。<br>一覧にない場合は「その他（手入力）」を選んで直接入力できます。</div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">科目を選ぶ</div>
+            <div class="step-desc">プルダウンから科目を選択するか、下のクイック入力チップをタップしてください。<br>一覧にない科目は「手入力」ボタンで直接入力できます。</div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">点数と満点を入力する</div>
+            <div class="step-desc">「点数 ／ 満点」の形式で入力します。定期テストのデフォルト満点は 100 点です。</div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">「＋ 記録を追加して次へ」を押す</div>
+            <div class="step-desc">記録が保存され、連続入力モードに切り替わります。<br>同じテストの次の科目をそのまま入力できます。</div>
+          </div>
+        </li>
+      </ol>
+      <div class="hl-green" style="margin-top:14px">
+        <strong>⚡ 連続入力モードについて</strong>
+        1科目目を保存すると試験名と日付が<strong>固定（ロック）</strong>されます。<br>
+        科目・点数・順位・メモだけを変えて続けて入力できます。<br>
+        別の試験に切り替えるときは「変更する」ボタンをタップしてください。
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">📋</div>
+      <div class="card-header-title">成績の入力手順（模試）</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:.85rem; color:var(--muted); margin-bottom:14px">「📋 模試」タブを選択して入力します。定期テストとほぼ同じ手順ですが、以下の項目が追加されます。</p>
+      <table class="info-table">
+        <thead><tr><th>追加フィールド</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>偏差値（任意）</td><td>模試の偏差値を入力（0〜100、小数点1桁まで）</td></tr>
+          <tr><td>全国順位（任意）</td><td>XX位 ／ XX人中 の形式で入力</td></tr>
+          <tr><td>満点デフォルト</td><td>200点（英語リーディング・英語リスニング等の200点満点に対応）</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.82rem; color:var(--muted); margin-top:12px">
+        模試名のプルダウンには、全統・駿台・進研・東進・県模試・北陸地方の模試などが登録されています。<br>
+        一覧にない模試は「その他（手入力）」を選んで直接入力できます。
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">📊</div>
+      <div class="card-header-title">グラフの見かた</div>
+    </div>
+    <div class="card-body">
+      <table class="info-table" style="margin-bottom:16px">
+        <thead><tr><th>グラフ</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>📊 棒グラフ</td><td>最新の試験・模試の科目別得点率ランキング。色で評価を一目確認できる</td></tr>
+          <tr><td>📈 折れ線グラフ</td><td>全記録を通じた科目別得点率の推移。科目フィルタで絞り込み可能</td></tr>
+          <tr><td>🕸️ レーダーチャート</td><td>最新試験の各科目バランスを多角形グラフで表示（3科目以上で表示）</td></tr>
+          <tr><td>📉 偏差値推移（模試のみ）</td><td>偏差値の科目別推移。基準線50が破線で表示される</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.82rem; color:var(--muted); margin-bottom:10px">得点率の色分け（棒グラフ・テーブルバッジ共通）</p>
+      <div class="score-rank-grid">
+        <div class="rank-card rank-s"><div class="rank-label">S</div><div class="rank-range">90%〜</div></div>
+        <div class="rank-card rank-a"><div class="rank-label">A</div><div class="rank-range">75〜89%</div></div>
+        <div class="rank-card rank-b"><div class="rank-label">B</div><div class="rank-range">60〜74%</div></div>
+        <div class="rank-card rank-c"><div class="rank-label">C</div><div class="rank-range">40〜59%</div></div>
+        <div class="rank-card rank-d"><div class="rank-label">D</div><div class="rank-range">〜39%</div></div>
+      </div>
+      <div class="hl-blue" style="margin-top:14px">
+        <strong>📱 折れ線グラフのスマホ操作</strong>
+        指2本でピンチアウトするとX軸方向に拡大できます。<br>
+        指1本でドラッグするとスクロールできます。<br>
+        「🔍 全体表示」ボタンで元のサイズに戻せます。
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">✏️</div>
+      <div class="card-header-title">記録の編集・削除</div>
+    </div>
+    <div class="card-body">
+      <table class="info-table">
+        <thead><tr><th>操作</th><th>方法</th></tr></thead>
+        <tbody>
+          <tr><td>1件ずつ編集</td><td>記録一覧テーブルの「✏️ 編集」ボタンを押すと編集モーダルが開く</td></tr>
+          <tr><td>1件ずつ削除</td><td>「削除」ボタンを押すと確認ダイアログが表示され、OKで削除</td></tr>
+          <tr><td>試験ごとまとめて削除</td><td>テーブル上部の「🗑 テスト一括削除」でテスト名を選んで全削除</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 6. FAQ ════ -->
+<section class="section" id="sec-faq">
+  <div class="section-head">
+    <div class="section-icon icon-portal">❓</div>
+    <div>
+      <div class="section-label">FAQ</div>
+      <div class="section-title">よくある質問</div>
+    </div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <button class="faq-q">Student ID を入力しても赤くなります <span class="faq-arrow">▾</span></button>
+    <div class="faq-a">IDが正しく登録されていないか、入力ミスの可能性があります。IDは<strong>英数字・大文字</strong>のみで構成されています。スペースや余分な文字が入っていないか確認してください。それでも解決しない場合は先生に連絡してください。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <button class="faq-q">「▶ 開始」を押したら「有効なIDを入力してください」と出ました <span class="faq-arrow">▾</span></button>
+    <div class="faq-a">Student ID が未入力またはIDが認識されていない状態です。まずID欄に正しいIDを入力し、金色のボーダーに変わったことを確認してからもう一度「▶ 開始」を押してください。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <button class="faq-q">「■ 完了記録」ボタンが押せません（グレーになっています） <span class="faq-arrow">▾</span></button>
+    <div class="faq-a">「▶ 開始」を押してから教材を開いていない状態です。先に「▶ 開始」ボタンを押してください。開始ボタンを押した後に「■ 完了記録」が押せるようになります。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <button class="faq-q">記録を送信したか自信がありません <span class="faq-arrow">▾</span></button>
+    <div class="faq-a">ページ下部の「本日の進行ログ」に記録が表示されていれば送信されています。また「✅ 〜の記録を送信しました」というポップアップが3秒間表示されます。不安な場合は再度「■ 完了記録」を押しても問題ありません（二重送信にはなりますが大きな影響はありません）。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <button class="faq-q">語彙・文法アプリが自動記録されません <span class="faq-arrow">▾</span></button>
+    <div class="faq-a">アプリとポータルが同じブラウザで開かれていない場合や、ブラウザの設定によって自動記録が届かないことがあります。その場合は、アプリを閉じてポータルのタブに戻り、「✅ 手動で完了記録」ボタンを押してください。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <button class="faq-q">ダッシュボードにデータが表示されません <span class="faq-arrow">▾</span></button>
+    <div class="faq-a">ダッシュボードのデータは先生が管理するスプレッドシートから取得しています。記録してからダッシュボードに反映されるまでに時間がかかることがあります。しばらく待ってからページを再読み込みしてみてください。それでも表示されない場合は先生に連絡してください。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <button class="faq-q">OneDriveボタンを押しても「まだ準備されていません」と出ます <span class="faq-arrow">▾</span></button>
+    <div class="faq-a">あなた専用のOneDriveフォルダがまだ設定されていない状態です。先生に「OneDriveフォルダを設定してください」と伝えてください。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <button class="faq-q">成績記録のデータが消えてしまいました <span class="faq-arrow">▾</span></button>
+    <div class="faq-a">成績記録ツールのデータはブラウザに保存されています。ブラウザの「履歴・キャッシュを削除」した場合や、シークレットモードでブラウザを閉じた場合にデータが消えます。今後は<strong>同じブラウザ・同じ端末</strong>でアクセスし、シークレットモードは使わないようにしてください。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <button class="faq-q">成績記録のグラフが表示されません <span class="faq-arrow">▾</span></button>
+    <div class="faq-a">グラフは記録が1件以上ある場合のみ表示されます。レーダーチャートは3科目以上、偏差値グラフは偏差値を1件以上入力した場合のみ表示されます。記録を入力するとすぐにグラフが表示されます。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <button class="faq-q">スマホでページが見づらいです <span class="faq-arrow">▾</span></button>
+    <div class="faq-a">このポータルはスマートフォン・タブレット・PCすべてに対応しています。ブラウザの「ページを再読み込み」または「デスクトップ用サイトを表示」のチェックをオフにしてみてください。また、横向きにすると見やすくなる場合があります。</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © Takumi Wakabayashi &nbsp;—&nbsp; <span>Global Lingua Network</span><br>
+  <span style="color:var(--muted)">このマニュアルは Academic Learning Portal の生徒向けガイドです。</span>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="トップへ戻る">↑</button>
+
+<script>
+// TOC アクティブ連動
+var sections = ['sec-start','sec-portal','sec-study','sec-vocab','sec-mgmt','sec-scores','sec-faq'];
+var tocBtns  = document.querySelectorAll('.toc-btn');
+
+function updateToc() {
+  var scrollY = window.scrollY + 120;
+  var active  = 0;
+  sections.forEach(function(id, i) {
+    var el = document.getElementById(id);
+    if (el && el.offsetTop <= scrollY) active = i;
+  });
+  tocBtns.forEach(function(b, i) {
+    b.classList.toggle('active', i === active);
+  });
+  // back to top
+  document.getElementById('btt').classList.toggle('show', window.scrollY > 400);
+}
+window.addEventListener('scroll', updateToc, { passive: true });
+
+// スムーズスクロール（TOCクリック）
+function scrollTo(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var y = el.getBoundingClientRect().top + window.scrollY - 70;
+  window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
+// FAQ アコーディオン
+function toggleFaq(item) {
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>
