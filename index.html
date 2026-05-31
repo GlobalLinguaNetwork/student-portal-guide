@@ -193,6 +193,11 @@ main { max-width: 800px; margin: 32px auto 0; padding: 0 16px; }
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 12px;
 }
+.mat-grid-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
 .mat-card {
   background: #f0f6ff;
   border: 1px solid #cce0f5;
@@ -369,6 +374,7 @@ footer span { color: var(--gold); }
 /* ── RESPONSIVE ── */
 @media (max-width: 600px) {
   .mat-grid { grid-template-columns: 1fr; }
+  .mat-grid-two { grid-template-columns: 1fr; }
   .score-rank-grid { grid-template-columns: repeat(3, 1fr); }
   .flow-steps .farrow { display: none; }
   .flow-step { width: 100%; }
@@ -410,10 +416,10 @@ footer span { color: var(--gold); }
 <nav class="toc-wrap" id="toc">
   <div class="toc-inner">
     <button class="toc-btn active" onclick="scrollToSection('sec-start')">🏠 はじめに</button>
-    <button class="toc-btn" onclick="scrollToSection('sec-portal')">📖 ポータル</button>
-    <button class="toc-btn" onclick="scrollToSection('sec-study')">📚 多読・多聴</button>
+    <button class="toc-btn" onclick="scrollToSection('sec-portal')">🌐 ポータル操作</button>
+    <button class="toc-btn" onclick="scrollToSection('sec-study')">📖 多読・多聴</button>
     <button class="toc-btn" onclick="scrollToSection('sec-vocab')">⚡ 語彙・文法</button>
-    <button class="toc-btn" onclick="scrollToSection('sec-mgmt')">📊 学習管理</button>
+    <button class="toc-btn" onclick="scrollToSection('sec-mgmt')">📈 学習管理</button>
     <button class="toc-btn" onclick="scrollToSection('sec-scores')">📝 成績記録</button>
     <button class="toc-btn" onclick="scrollToSection('sec-faq')">❓ よくある質問</button>
   </div>
@@ -427,14 +433,14 @@ footer span { color: var(--gold); }
     <div class="section-icon icon-portal">🏠</div>
     <div>
       <div class="section-label">Getting Started</div>
-      <div class="section-title">はじめに — このポータルについて</div>
+      <div class="section-title">はじめに — ポータルについて</div>
     </div>
   </div>
 
   <div class="notice">
     <strong>📌 このマニュアルについて</strong>
     このマニュアルは Academic Learning Portal の操作方法をまとめたものです。
-    自宅での学習記録・教材へのアクセス・成績管理の3つの機能を説明しています。
+    自宅での学習記録、教材へのアクセス、成績管理という3つの主要な機能について解説しています。
     困ったときはまず「よくある質問」を確認してください。
   </div>
 
@@ -460,15 +466,15 @@ footer span { color: var(--gold); }
   <div class="flow-band">
     <div class="flow-title">毎日の学習フロー</div>
     <div class="flow-steps">
-      <div class="flow-step"><div class="fnum">1</div><div class="ftext">Student ID を入力</div></div>
+      <div class="flow-step"><div class="fnum">1</div><div class="ftext">専用URLからポータルを開く</div></div>
       <div class="farrow">›</div>
-      <div class="flow-step"><div class="fnum">2</div><div class="ftext">教材の「▶ 開始」を押す</div></div>
+      <div class="flow-step"><div class="fnum">2</div><div class="ftext">学習する教材の「▶ 開始」を押す</div></div>
       <div class="farrow">›</div>
-      <div class="flow-step"><div class="fnum">3</div><div class="ftext">学習する</div></div>
+      <div class="flow-step"><div class="fnum">3</div><div class="ftext">開いた教材で学習する</div></div>
       <div class="farrow">›</div>
-      <div class="flow-step"><div class="fnum">4</div><div class="ftext">「■ 完了記録」を押す</div></div>
+      <div class="flow-step"><div class="fnum">4</div><div class="ftext">ポータルに戻り「■ 完了記録」を押す</div></div>
       <div class="farrow">›</div>
-      <div class="flow-step"><div class="fnum">5</div><div class="ftext">記録が自動送信される</div></div>
+      <div class="flow-step"><div class="fnum">5</div><div class="ftext">学習履歴が自動的に保存される</div></div>
     </div>
   </div>
 </section>
@@ -483,39 +489,104 @@ footer span { color: var(--gold); }
     </div>
   </div>
 
+  <!-- ★追加：旧サイト（Workers版）からの初回データ引き継ぎ方法 ★ -->
+  <div class="card" style="border: 2px solid var(--gold);">
+    <div class="card-header" style="background: rgba(200,154,46,0.08); border-bottom: 1px solid var(--gold);">
+      <div class="card-header-icon">⚠️</div>
+      <div class="card-header-title" style="color: var(--gold); font-weight: 700;">【重要】旧ポータル（Workers版）からの学習履歴引き継ぎ手順（初回のみ）</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size: .85rem; color: var(--muted); margin-bottom: 14px; line-height: 1.75;">
+        ポータルの移転（Cloudflare Pagesへのシステム移行）に伴い、生徒の皆さんのこれまでの学習履歴を引き継ぐ手続きが必要です。<br>
+        ブラウザの仕様（セキュリティ制限）により、ドメイン名（URL）が変わると端末内のデータが自動的には移行されません。そのため、新しいポータルを開いた初回のみ、以下の手順でデータの引き継ぎ（同期）を行ってください。
+      </p>
+      
+      <div class="flow-band" style="background: #fffdf6; border-color: #f0dca8; margin-bottom: 16px;">
+        <div class="flow-title" style="color: #8a6200;">引き継ぎの3ステップ</div>
+        <div class="flow-steps">
+          <div class="flow-step"><div class="fnum" style="background: var(--gold);">1</div><div class="ftext">旧サイトで引き継ぎコードを発行</div></div>
+          <div class="farrow">›</div>
+          <div class="flow-step"><div class="fnum" style="background: var(--gold);">2</div><div class="ftext">新ポータルにアクセス</div></div>
+          <div class="farrow">›</div>
+          <div class="flow-step"><div class="fnum" style="background: var(--gold);">3</div><div class="ftext">新アプリでコードを入力して復元</div></div>
+        </div>
+      </div>
+
+      <ol class="step-list">
+        <li class="step-item">
+          <div class="step-num" style="background: var(--gold);">1</div>
+          <div class="step-content">
+            <div class="step-title">旧サイト（Workers版）を開いてコードを発行する</div>
+            <div class="step-desc">
+              ① 以前使用していた旧ポータルのURL（<code>global-lingua-network.02wakabayashi21.workers.dev</code>）をブラウザで開きます。<br>
+              ② アプリ一覧から <span class="itag gold">⚡ Vocab Master</span> などの自作アプリを起動（開始）します。<br>
+              ③ アプリ画面右上にある <span class="itag blue">🔄 同期</span> ボタンを押し、<span class="itag">🔑 コードを新規発行</span> をクリックして表示される**「6桁の数字」**を控えます。
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num" style="background: var(--gold);">2</div>
+          <div class="step-content">
+            <div class="step-title">新ポータル（Pages版）を開き、IDで認証する</div>
+            <div class="step-desc">
+              ① 先生から配布された新しいポータルの専用URL（<code>gln-academic-portal.pages.dev</code>）を開きます。<br>
+              ② ページを開くと自動的にログインが行われ、画面上部が <span class="itag green">認証OK</span> になっていることを確認します。
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num" style="background: var(--gold);">3</div>
+          <div class="step-content">
+            <div class="step-title">新サイト側でコードを入力して履歴を復元する</div>
+            <div class="step-desc">
+              ① 新ポータルの画面から、再度 <span class="itag gold">⚡ Vocab Master</span> アプリを起動（開始）します。<br>
+              ② アプリ右上の <span class="itag blue">🔄 同期</span> ボタンを押し、下部の「引継ぎコードを入力して復元」欄に先ほどの**「6桁の数字」**を入力して、<span class="itag green">復元実行</span> をクリックします。<br>
+              ③ アプリが自動的に再読み込みされ、以前の学習履歴（進捗・履歴・ミス単語）がすべて新ドメイン側へ復元されます！
+            </div>
+          </div>
+        </li>
+      </ol>
+      
+      <div class="hl-blue" style="margin-top:14px">
+        <strong>💡 引き継ぎ後のバックアップについて</strong>
+        一度この引き継ぎを行えば、今後は新ポータル側で学習を完了するたびに、学習進捗やミスした単語などのデータがスプレッドシート（サーバー）に自動保存されるようになります。<br>
+        そのため、万が一ブラウザの履歴やキャッシュを削除したり、別の端末からアクセスしたりした場合でも、**先生から配布された専用URLを開くだけで最新の履歴が自動復元**され、再引き継ぎの手続きは不要になります。
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <div class="card-header">
-      <div class="card-header-icon">🔑</div>
-      <div class="card-header-title">Student ID の入力</div>
+      <div class="card-header-icon">🌐</div>
+      <div class="card-header-title">専用URLによる自動ログイン</div>
     </div>
     <div class="card-body">
       <ol class="step-list">
         <li class="step-item">
           <div class="step-num">1</div>
           <div class="step-content">
-            <div class="step-title">ページを開く</div>
-            <div class="step-desc">先生から共有されたURLをブラウザで開いてください。<br>ホーム画面に追加しておくと次回から素早くアクセスできます。</div>
+            <div class="step-title">専用URLを開く</div>
+            <div class="step-desc">先生から配布された個別ID入りの専用URL（末尾に <code>?id=XXXX</code> がついたもの）をブラウザで開きます。</div>
           </div>
         </li>
         <li class="step-item">
           <div class="step-num">2</div>
           <div class="step-content">
-            <div class="step-title">IDを入力する</div>
-            <div class="step-desc">ページ上部の <span class="itag">Student ID</span> 欄に、先生から受け取ったIDを入力してください。<br>自動で大文字に変換されます。</div>
+            <div class="step-title">自動ログインを確認する</div>
+            <div class="step-desc">ページ上部のログイン状態が自動的に <span class="itag green">認証OK</span> になっていることを確認してください。IDを手動で入力する必要はありません。</div>
           </div>
         </li>
         <li class="step-item">
           <div class="step-num">3</div>
           <div class="step-content">
-            <div class="step-title">IDが認識されたか確認する</div>
-            <div class="step-desc">入力欄が<strong>金色のボーダー</strong>に変わればOKです。<br>赤いボーダーのときはIDを確認し直してください。</div>
+            <div class="step-title">ブックマークに登録する</div>
+            <div class="step-desc">毎回URLを入力する手間を省くため、このページをブラウザのブックマークに登録するか、スマートフォンのホーム画面に追加してください。</div>
           </div>
         </li>
       </ol>
       <div class="hl-gold" style="margin-top:14px">
-        <strong>💡 ポイント</strong>
-        IDはURLに <code>?id=あなたのID</code> として記録されています。<br>
-        先生から渡されたURLをブックマークすると、次回から入力を省略できます。
+        <strong>💡 ブックマークの重要性</strong>
+        必ず、末尾に <code>?id=あなたのID</code> が含まれた状態のURLをブックマークに登録してください。このID付きURLが、あなた専用のログインキー（パスコード）の役割を果たします。
       </div>
     </div>
   </div>
@@ -551,8 +622,8 @@ footer span { color: var(--gold); }
 
   <div class="hl-blue">
     <strong>📌 このセクションの目標</strong>
-    毎日1本以上の英語記事・動画を読んで（聴いて）、記録を送信してください。<br>
-    完了時に学習した記事のタイトルを入力することで、振り返りに使えます。
+    毎日1本以上の英語記事や動画を読んで（あるいは聴いて）学習し、その記録を送信してください。<br>
+    完了時に学習した記事のタイトルなどを入力することで、自身の学習内容の振り返りに役立ちます。
   </div>
 
   <div class="card">
@@ -566,28 +637,35 @@ footer span { color: var(--gold); }
           <div class="step-num">1</div>
           <div class="step-content">
             <div class="step-title">「▶ 開始」ボタンを押す</div>
-            <div class="step-desc">ボタンが <span class="itag">⏳ 進行中</span> に変わり、学習サイトが新しいタブで開きます。<br>同時に「開始」の記録が自動で送信されます。</div>
+            <div class="step-desc">ボタンの表示が <span class="itag">⏳ 進行中</span> に変わり、学習サイトが別のタブで開きます。同時に「開始」の記録がシステムに自動送信されます。</div>
           </div>
         </li>
         <li class="step-item">
           <div class="step-num">2</div>
           <div class="step-content">
             <div class="step-title">記事や動画を学習する</div>
-            <div class="step-desc">開いたサイトで1本分の記事・動画を学習してください。<br>ポータルのタブは開いたままにしておいてください。</div>
+            <div class="step-desc">開いた外部のウェブサイトで、1本分の記事や動画を学習します。学習中はポータル側のタブは閉じずに開いたままにしておいてください。</div>
           </div>
         </li>
         <li class="step-item">
           <div class="step-num">3</div>
           <div class="step-content">
             <div class="step-title">ポータルに戻って「■ 完了記録」を押す</div>
-            <div class="step-desc">完了ボタンを押すと、タイトル入力のダイアログが表示されます。<br>学習した記事のタイトルまたはURLを入力してOKを押してください。</div>
+            <div class="step-desc">完了ボタンを押すと、タイトルを入力するための入力欄（ポップアップ）が表示されます。</div>
           </div>
         </li>
         <li class="step-item">
           <div class="step-num">4</div>
           <div class="step-content">
+            <div class="step-title">学習した記事のタイトルまたはURLを入力してOKを押してください。</div>
+            <div class="step-desc">学習した記事のタイトルやURLを入力し、「OK」ボタンを押します。</div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
             <div class="step-title">送信完了を確認する</div>
-            <div class="step-desc">画面下部に <span class="itag green">✅ 学習記録を送信しました</span> と表示されればOKです。<br>カードの枠が緑になり「✓ 記録済」バッジが表示されます。</div>
+            <div class="step-desc">画面下部に <span class="itag green">✅ 学習記録を送信しました</span> という通知が表示され、対象のカードが緑色に変化して「✓ 記録済」と表示されれば完了です。</div>
           </div>
         </li>
       </ol>
@@ -652,8 +730,7 @@ footer span { color: var(--gold); }
 
   <div class="hl-gold">
     <strong>✨ 自動記録について</strong>
-    語彙・文法アプリはアプリ内で学習を完了すると、ポータルに自動で記録が送られます。<br>
-    自動記録されない場合のみ「手動で完了記録」ボタンを押してください。
+    語彙・文法アプリは、アプリ内での学習完了を検知してポータルに自動的に記録が送信されます。データ連携の遅延などにより自動記録が届かない場合のみ、手動の完了記録ボタンを押してください。
   </div>
 
   <div class="card">
@@ -718,21 +795,21 @@ footer span { color: var(--gold); }
           <div class="step-num">1</div>
           <div class="step-content">
             <div class="step-title">「▶ 開始」を押す</div>
-            <div class="step-desc">アプリが新しいタブで開きます。ポータルのタブは開いたままにしてください。</div>
+            <div class="step-desc">アプリが新しいタブで起動します。ポータル側のタブは閉じずに開いたままにしておいてください。</div>
           </div>
         </li>
         <li class="step-item">
           <div class="step-num">2</div>
           <div class="step-content">
             <div class="step-title">アプリ内で学習を完了する</div>
-            <div class="step-desc">アプリの指示に従って学習してください。完了すると自動でポータルに記録が送られます。</div>
+            <div class="step-desc">アプリの指示やゲームの流れに沿って学習を進めます。最後の画面まで完了すると、学習記録がポータルへ自動的に送信されます。</div>
           </div>
         </li>
         <li class="step-item">
           <div class="step-num">3</div>
           <div class="step-content">
             <div class="step-title">自動記録されない場合は手動で完了記録</div>
-            <div class="step-desc">ポータルに戻ったときに <span class="itag">✅ 手動で完了記録</span> ボタンが表示されています。<br>自動送信されていなければこちらを押してください。</div>
+            <div class="step-desc">ポータルの画面に戻ると、完了したカードに <span class="itag">■ 完了記録</span> ボタンが表示されています。もし「✓ 記録済」に自動で変わらない場合は、このボタンを手動で押して記録してください。</div>
           </div>
         </li>
       </ol>
@@ -756,14 +833,14 @@ footer span { color: var(--gold); }
       <div class="card-header-title">自宅学習の進捗確認（ダッシュボード）</div>
     </div>
     <div class="card-body">
-      <p style="font-size:.85rem; margin-bottom:14px; color:var(--muted)">「📈 自宅学習の進捗確認」ボタンを押すと、個人ダッシュボードが開きます。</p>
+      <p style="font-size:.85rem; margin-bottom:14px; color:var(--muted)">「📈 自宅学習の進捗確認」ボタンを押すと、あなた個人の進捗状況を可視化するダッシュボードが表示されます。</p>
       <table class="info-table">
         <thead><tr><th>コンポーネント</th><th>内容</th></tr></thead>
         <tbody>
           <tr><td>🎯 達成ゲージ</td><td>100万語に対する累計語数の達成率（%）をアニメーションで表示</td></tr>
           <tr><td>累計語数</td><td>記録された語数の合計</td></tr>
           <tr><td>残り語数</td><td>ゴールまであと何語か</td></tr>
-          <tr><td>必要語数/日</td><td>ゴール日までに毎日何語読めばいいか</td></tr>
+          <tr><td>必要語数/日</td><td>目標達成に向けて、1日あたり平均して何語を読めば良いかの目安</td></tr>
           <tr><td>📊 週別グラフ</td><td>週単位の語数推移を棒グラフで表示</td></tr>
           <tr><td>🥧 タスク別内訳</td><td>どの教材を何語読んだかをドーナツグラフで表示</td></tr>
           <tr><td>📋 直近のログ</td><td>最近の学習記録の一覧（日付・タスク・語数・時間）</td></tr>
@@ -771,8 +848,7 @@ footer span { color: var(--gold); }
       </table>
       <div class="hl-blue" style="margin-top:12px">
         <strong>💡 データが反映されるタイミング</strong>
-        ダッシュボードのデータはリアルタイムではなく、先生が設定したタイミングで更新されます。
-        直前の記録がすぐ反映されない場合でも、次回確認時には表示されます。
+        ダッシュボードのデータは、先生が管理するマスターデータが更新されたタイミングで反映されます。送信直後のデータがすぐに反映されない場合がありますが、先生による更新後に正しく表示されます。
       </div>
     </div>
   </div>
@@ -786,8 +862,7 @@ footer span { color: var(--gold); }
       <p style="font-size:.85rem; color:var(--muted); line-height:1.75">
         「☁️ OneDrive 資料」ボタンを押すと、あなた専用のOneDriveフォルダが開きます。<br>
         先生からの<strong>添削済みファイル・配布プリント・学習計画表</strong>がここに保存されています。<br><br>
-        フォルダのURLが未設定の場合は「まだ準備されていません」と表示されます。<br>
-        その場合は先生に確認してください。
+        OneDriveのURLが設定されていない場合は「まだ準備されていません」というメッセージが表示されます。その場合は先生にフォルダの用意を確認してください。
       </p>
     </div>
   </div>
@@ -799,8 +874,7 @@ footer span { color: var(--gold); }
     </div>
     <div class="card-body">
       <p style="font-size:.85rem; color:var(--muted); line-height:1.75">
-        ページ下部の「本日の進行ログ」には、その日に操作したすべての記録が時系列で表示されます。<br>
-        ログはページを閉じるまで保持されます（ページを閉じるとリセットされます）。<br><br>
+        ポータル最下部にある「本日の進行ログ」エリアには、その日に取り組んだ学習履歴が時系列で表示されます。このログはポータルを開いている間だけ一時的に保持され、タブを閉じるとリセットされます。<br><br>
         表示例：<br>
         <code style="font-size:.8rem; background:#f0f6ff; padding:4px 8px; border-radius:4px; display:inline-block; margin-top:4px">14:32　[Reading] 【完了】VOA Article　[AI and the Future]　12分</code>
       </p>
@@ -820,9 +894,9 @@ footer span { color: var(--gold); }
 
   <div class="notice">
     <strong>🔒 データの保存について</strong>
-    成績記録ツールのデータはお使いの端末のブラウザに保存されます。
-    ブラウザの「キャッシュ・履歴の削除」を行うとデータが消えるため、注意してください。
-    また、シークレットモードではブラウザを閉じるとデータが消えます。
+    成績記録ツールのデータはクラウド保存ではなく、お使いの端末（ブラウザ）の内蔵メモリに保存されます。<br>
+    ブラウザの「閲覧履歴やキャッシュ、Cookieの削除」を行うと、記録がすべてリセットされてしまいますので十分に注意してください。<br>
+    なお、ブラウザのプライベートモード（シークレットモード）ではデータが保存されませんのでご注意ください。
   </div>
 
   <div class="card">
@@ -836,43 +910,41 @@ footer span { color: var(--gold); }
           <div class="step-num">1</div>
           <div class="step-content">
             <div class="step-title">「📝 定期テスト」タブを選択する</div>
-            <div class="step-desc">ページ上部のタブから「📝 定期テスト」を選択してください。</div>
+            <div class="step-desc">画面上部のタブから「📝 定期テスト」を選択します。</div>
           </div>
         </li>
         <li class="step-item">
           <div class="step-num">2</div>
           <div class="step-content">
             <div class="step-title">試験名・日付・学年を入力する</div>
-            <div class="step-desc">「1学期中間考査」などをプルダウンから選択します。<br>一覧にない場合は「その他（手入力）」を選んで直接入力できます。</div>
+            <div class="step-desc">試験の種類、日付、学年を選択します。一覧にご希望の試験名がない場合は、「その他（手入力）」を選択して自由に名称を入力できます。</div>
           </div>
         </li>
         <li class="step-item">
           <div class="step-num">3</div>
           <div class="step-content">
             <div class="step-title">科目を選ぶ</div>
-            <div class="step-desc">プルダウンから科目を選択するか、下のクイック入力チップをタップしてください。<br>一覧にない科目は「手入力」ボタンで直接入力できます。</div>
+            <div class="step-desc">プルダウンメニューから科目を選択するか、入力欄の下に表示されている科目チップをタップします。一覧にない科目は「手入力」ボタンから自由に入力できます。</div>
           </div>
         </li>
         <li class="step-item">
           <div class="step-num">4</div>
           <div class="step-content">
             <div class="step-title">点数と満点を入力する</div>
-            <div class="step-desc">「点数 ／ 満点」の形式で入力します。定期テストのデフォルト満点は 100 点です。</div>
+            <div class="step-desc">「点数 ／ 満点（満点は100点が初期値）」の形式で数字を入力します。</div>
           </div>
         </li>
         <li class="step-item">
           <div class="step-num">5</div>
           <div class="step-content">
             <div class="step-title">「＋ 記録を追加して次へ」を押す</div>
-            <div class="step-desc">記録が保存され、連続入力モードに切り替わります。<br>同じテストの次の科目をそのまま入力できます。</div>
+            <div class="step-desc">「＋ 記録を追加して次へ」ボタンを押すと入力内容が確定され、自動的に「連続入力モード」に移行します。これにより、試験名を入力し直すことなく、次の科目の成績を続けて入力できます。</div>
           </div>
         </li>
       </ol>
       <div class="hl-green" style="margin-top:14px">
         <strong>⚡ 連続入力モードについて</strong>
-        1科目目を保存すると試験名と日付が<strong>固定（ロック）</strong>されます。<br>
-        科目・点数・順位・メモだけを変えて続けて入力できます。<br>
-        別の試験に切り替えるときは「変更する」ボタンをタップしてください。
+        1科目目の登録が完了すると、試験名と日付の入力欄が**自動的に固定（ロック）**されます。科目、点数、順位、メモ欄のみを変更してスムーズに入力できます。別のテストの入力を新しく始めたい場合は、「変更する」ボタンをタップしてロックを解除してください。
       </div>
     </div>
   </div>
@@ -883,7 +955,7 @@ footer span { color: var(--gold); }
       <div class="card-header-title">成績の入力手順（模試）</div>
     </div>
     <div class="card-body">
-      <p style="font-size:.85rem; color:var(--muted); margin-bottom:14px">「📋 模試」タブを選択して入力します。定期テストとほぼ同じ手順ですが、以下の項目が追加されます。</p>
+      <p style="font-size:.85rem; color:var(--muted); margin-bottom:14px">「📋 模試」タブに切り替えて入力します。基本的な操作手順は定期テストと同様ですが、以下の追加項目に入力できます。</p>
       <table class="info-table">
         <thead><tr><th>追加フィールド</th><th>内容</th></tr></thead>
         <tbody>
@@ -893,8 +965,7 @@ footer span { color: var(--gold); }
         </tbody>
       </table>
       <p style="font-size:.82rem; color:var(--muted); margin-top:12px">
-        模試名のプルダウンには、全統・駿台・進研・東進・県模試・北陸地方の模試などが登録されています。<br>
-        一覧にない模試は「その他（手入力）」を選んで直接入力できます。
+        模試名の選択肢には、全統、駿台、進研、東進、各県別模試や、北陸地区で実施される代表的な模試が網羅されています。該当するものがない場合は「その他（手入力）」をご利用ください。
       </p>
     </div>
   </div>
@@ -911,7 +982,7 @@ footer span { color: var(--gold); }
           <tr><td>📊 棒グラフ</td><td>最新の試験・模試の科目別得点率ランキング。色で評価を一目確認できる</td></tr>
           <tr><td>📈 折れ線グラフ</td><td>全記録を通じた科目別得点率の推移。科目フィルタで絞り込み可能</td></tr>
           <tr><td>🕸️ レーダーチャート</td><td>最新試験の各科目バランスを多角形グラフで表示（3科目以上で表示）</td></tr>
-          <tr><td>📉 偏差値推移（模試のみ）</td><td>偏差値の科目別推移。基準線50が破線で表示される</td></tr>
+          <tr><td>📉 偏差値推移（模試のみ）</td><td>偏差値の科目別推移。偏差値の基準値である「50」を示す破線が自動で表示されます</td></tr>
         </tbody>
       </table>
       <p style="font-size:.82rem; color:var(--muted); margin-bottom:10px">得点率の色分け（棒グラフ・テーブルバッジ共通）</p>
@@ -924,9 +995,7 @@ footer span { color: var(--gold); }
       </div>
       <div class="hl-blue" style="margin-top:14px">
         <strong>📱 折れ線グラフのスマホ操作</strong>
-        指2本でピンチアウトするとX軸方向に拡大できます。<br>
-        指1本でドラッグするとスクロールできます。<br>
-        「🔍 全体表示」ボタンで元のサイズに戻せます。
+        スマートフォンなどでグラフを拡大して見たい場合は、画面上で指2本を使って広げる（ピンチアウト）ことで横方向に拡大が可能です。指1本でスワイプすると左右にスクロールできます。拡大をリセットしたい場合は「🔍 全体表示」ボタンをタップしてください。
       </div>
     </div>
   </div>
@@ -940,9 +1009,9 @@ footer span { color: var(--gold); }
       <table class="info-table">
         <thead><tr><th>操作</th><th>方法</th></tr></thead>
         <tbody>
-          <tr><td>1件ずつ編集</td><td>記録一覧テーブルの「✏️ 編集」ボタンを押すと編集モーダルが開く</td></tr>
-          <tr><td>1件ずつ削除</td><td>「削除」ボタンを押すと確認ダイアログが表示され、OKで削除</td></tr>
-          <tr><td>試験ごとまとめて削除</td><td>テーブル上部の「🗑 テスト一括削除」でテスト名を選んで全削除</td></tr>
+          <tr><td>1件ずつ編集</td><td>一覧表の右側にある「✏️ 編集」ボタンをタップすると、その記録の内容を個別に修正できます。</td></tr>
+          <tr><td>1件ずつ削除</td><td>「削除」ボタンをタップすると確認メッセージが表示され、承諾することでその科目単体のデータが削除されます。</td></tr>
+          <tr><td>試験ごとまとめて削除</td><td>登録済みのテスト全体をまとめて消去したい場合は、一覧表の上にある「🗑 テスト一括削除」から該当するテスト名を選んで、一括して削除することができます。</td></tr>
         </tbody>
       </table>
     </div>
@@ -960,53 +1029,53 @@ footer span { color: var(--gold); }
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
-    <button class="faq-q">Student ID を入力しても赤くなります <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">IDが正しく登録されていないか、入力ミスの可能性があります。IDは<strong>英数字・大文字</strong>のみで構成されています。スペースや余分な文字が入っていないか確認してください。それでも解決しない場合は先生に連絡してください。</div>
+    <button class="faq-q">ポータルを開いたときに「認証エラー（赤枠）」になります <span class="faq-arrow">▾</span></button>
+    <div class="faq-a">先生から配布されたURLに、あなた専用のIDが正しく含まれているか確認してください。ブラウザのアドレスバーに「?id=XXXX」という文字列がくっついている必要があります。IDに誤りがあるか、IDのついていない基本URLを開いている可能性があります。解決しない場合は先生に確認してください。</div>
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
-    <button class="faq-q">「▶ 開始」を押したら「有効なIDを入力してください」と出ました <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">Student ID が未入力またはIDが認識されていない状態です。まずID欄に正しいIDを入力し、金色のボーダーに変わったことを確認してからもう一度「▶ 開始」を押してください。</div>
+    <button class="faq-q">教材の「▶ 開始」を押した際、「有効なIDを入力してください」という警告が表示されます <span class="faq-arrow">▾</span></button>
+    <div class="faq-a">何らかの原因で自動ログインが外れてしまっています。ブラウザのURL欄（アドレスバー）を確認し、URLの末尾に「?id=ご自身のID」が含まれている状態でページを再読み込みしてください。</div>
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
     <button class="faq-q">「■ 完了記録」ボタンが押せません（グレーになっています） <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">「▶ 開始」を押してから教材を開いていない状態です。先に「▶ 開始」ボタンを押してください。開始ボタンを押した後に「■ 完了記録」が押せるようになります。</div>
+    <div class="faq-a">「▶ 開始」を押して教材サイトを立ち上げる前に、完了ボタンを押そうとしている状態です。まずは教材を学習するために「▶ 開始」ボタンを押してください。起動したのちに「■ 完了記録」ボタンがアクティブ（青色）になります。</div>
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
     <button class="faq-q">記録を送信したか自信がありません <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">ページ下部の「本日の進行ログ」に記録が表示されていれば送信されています。また「✅ 〜の記録を送信しました」というポップアップが3秒間表示されます。不安な場合は再度「■ 完了記録」を押しても問題ありません（二重送信にはなりますが大きな影響はありません）。</div>
+    <div class="faq-a">ポータル最下部にある「本日の進行ログ」に履歴が追加されていれば、送信は問題なく完了しています。完了送信時には、画面下に3秒間「✅ 〜の記録を送信しました」とポップアップ通知も表示されます。もし不安な場合は、再度「■ 完了記録」ボタンを押し、タイトルを入力して再送信していただいても問題ありません。</div>
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
     <button class="faq-q">語彙・文法アプリが自動記録されません <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">アプリとポータルが同じブラウザで開かれていない場合や、ブラウザの設定によって自動記録が届かないことがあります。その場合は、アプリを閉じてポータルのタブに戻り、「✅ 手動で完了記録」ボタンを押してください。</div>
+    <div class="faq-a">ブラウザの設定、アプリを動作させているプライベートモードの影響、あるいは一時的な通信状態により、自動記録の連携が届かないことがあります。その場合は、アプリのタブを閉じてポータルの画面に戻り、完了したカードに表示される「■ 完了記録」ボタンをタップして、手動での記録を完了させてください。</div>
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
     <button class="faq-q">ダッシュボードにデータが表示されません <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">ダッシュボードのデータは先生が管理するスプレッドシートから取得しています。記録してからダッシュボードに反映されるまでに時間がかかることがあります。しばらく待ってからページを再読み込みしてみてください。それでも表示されない場合は先生に連絡してください。</div>
+    <div class="faq-a">ダッシュボード内の集計データは、先生が管理するスプレッドシートの集計結果と連動しています。学習記録の送信からダッシュボード側への反映までに一定の時差が生じる場合があります。しばらく時間を置いてから、ページをリロード（再読み込み）してみてください。いつまでも表示が変わらない場合は、先生に進捗の更新状況を確認してください。</div>
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
     <button class="faq-q">OneDriveボタンを押しても「まだ準備されていません」と出ます <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">あなた専用のOneDriveフォルダがまだ設定されていない状態です。先生に「OneDriveフォルダを設定してください」と伝えてください。</div>
+    <div class="faq-a">あなた専用のOneDrive個人用フォルダのURLがまだシステムに紐付けられていない状態です。先生にフォルダの割り当て状況を確認し、設定を依頼してください。</div>
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
     <button class="faq-q">成績記録のデータが消えてしまいました <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">成績記録ツールのデータはブラウザに保存されています。ブラウザの「履歴・キャッシュを削除」した場合や、シークレットモードでブラウザを閉じた場合にデータが消えます。今後は<strong>同じブラウザ・同じ端末</strong>でアクセスし、シークレットモードは使わないようにしてください。</div>
+    <div class="faq-a">成績記録ツールのデータはクラウド保存ではなく、お使いの端末（ブラウザ）の内蔵メモリに保存されます。そのため、ブラウザの「閲覧履歴やキャッシュ、Cookieの削除」を行うと、記録がすべてリセットされてしまいます。データを守るために、普段使用する標準ブラウザを1つに決め、履歴の削除は避けてください。また、ブラウザのプライベートモード（シークレットモード）ではデータが保存されませんのでご注意ください。</div>
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
     <button class="faq-q">成績記録のグラフが表示されません <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">グラフは記録が1件以上ある場合のみ表示されます。レーダーチャートは3科目以上、偏差値グラフは偏差値を1件以上入力した場合のみ表示されます。記録を入力するとすぐにグラフが表示されます。</div>
+    <div class="faq-a">グラフは、登録された記録が1件以上ある場合に初めて生成されます。また、レーダーチャートを表示するには3科目以上のデータが、偏差値推移を表示するには模試データに偏差値が1件以上入力されている必要があります。各種スコアを入力すれば自動でグラフが描画されます。</div>
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
     <button class="faq-q">スマホでページが見づらいです <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">このポータルはスマートフォン・タブレット・PCすべてに対応しています。ブラウザの「ページを再読み込み」または「デスクトップ用サイトを表示」のチェックをオフにしてみてください。また、横向きにすると見やすくなる場合があります。</div>
+    <div class="faq-a">当ポータルはレスポンシブ対応となっており、スマートフォンでも快適にご利用いただけるよう設計されています。表示が崩れる場合は、ブラウザの再読み込みを試すか、「デスクトップ用Webサイトを表示（PC版表示）」機能が有効になっていないか確認し、オフにしてください。また、端末を横向きに切り替えることでグラフなどが広々と表示され、見やすくなる場合があります。</div>
   </div>
 </section>
 
@@ -1036,7 +1105,7 @@ function updateToc() {
     var isActive = (i === active);
     b.classList.toggle('active', isActive);
     
-    // 【追加】アクティブなボタンが画面外にある場合、自動で横スクロールして見せる
+    // アクティブなボタンが画面外にある場合、自動で横スクロールして見せる
     if (isActive && typeof b.scrollIntoView === 'function') {
       b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     }
