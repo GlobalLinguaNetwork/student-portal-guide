@@ -242,6 +242,9 @@ main { max-width: 800px; margin: 32px auto 0; padding: 0 16px; }
 .rank-s { background: #e8f5e9; border-color: #a5d6a7; color: var(--green); }
 .rank-a { background: #e3f2fd; border-color: #90caf9; color: #1565c0; }
 .rank-b { background: #fff9c4; border-color: #fff176; color: #827717; }
+.rank-s { background: #e8f5e9; border-color: #a5d6a7; color: var(--green); }
+.rank-a { background: #e3f2fd; border-color: #90caf9; color: #1565c0; }
+.rank-b { background: #fff9c4; border-color: #fff176; color: #827717; }
 .rank-c { background: #fff3e0; border-color: #ffcc80; color: #e65100; }
 .rank-d { background: #fce4ec; border-color: #f48fb1; color: #c62828; }
 
@@ -489,69 +492,17 @@ footer span { color: var(--gold); }
     </div>
   </div>
 
-  <!-- ★追加：旧サイト（Workers版）からの初回データ引き継ぎ方法 ★ -->
-  <div class="card" style="border: 2px solid var(--gold);">
-    <div class="card-header" style="background: rgba(200,154,46,0.08); border-bottom: 1px solid var(--gold);">
-      <div class="card-header-icon">⚠️</div>
-      <div class="card-header-title" style="color: var(--gold); font-weight: 700;">【重要】旧ポータル（Workers版）からの学習履歴引き継ぎ手順（初回のみ）</div>
+  <!-- ★自動引き継ぎについての安心通知カード ★ -->
+  <div class="card" style="border: 2px solid var(--green);">
+    <div class="card-header" style="background: var(--green-bg); border-bottom: 1px solid #a5d6a7;">
+      <div class="card-header-icon">✨</div>
+      <div class="card-header-title" style="color: var(--green); font-weight: 700;">これまでの学習履歴は自動的に引き継がれます</div>
     </div>
     <div class="card-body">
-      <p style="font-size: .85rem; color: var(--muted); margin-bottom: 14px; line-height: 1.75;">
-        ポータルの移転（Cloudflare Pagesへのシステム移行）に伴い、生徒の皆さんのこれまでの学習履歴を引き継ぐ手続きが必要です。<br>
-        ブラウザの仕様（セキュリティ制限）により、ドメイン名（URL）が変わると端末内のデータが自動的には移行されません。そのため、新しいポータルを開いた初回のみ、以下の手順でデータの引き継ぎ（同期）を行ってください。
+      <p style="font-size: .85rem; color: var(--muted); line-height: 1.75;">
+        ポータルのシステム移転（Cloudflare Pagesへの移行）に伴い、生徒の皆さんの大切なこれまでの学習履歴（語彙マスターの進捗やミス単語など）は、<strong>先生から配布された新しい専用URLを開いた瞬間に、サーバーのバックアップから自動的に復元されます。</strong><br>
+        そのため、面倒な引き継ぎ作業は一切必要ありません。そのまま普段通りに学習を再開してください。
       </p>
-      
-      <div class="flow-band" style="background: #fffdf6; border-color: #f0dca8; margin-bottom: 16px;">
-        <div class="flow-title" style="color: #8a6200;">引き継ぎの3ステップ</div>
-        <div class="flow-steps">
-          <div class="flow-step"><div class="fnum" style="background: var(--gold);">1</div><div class="ftext">旧サイトで引き継ぎコードを発行</div></div>
-          <div class="farrow">›</div>
-          <div class="flow-step"><div class="fnum" style="background: var(--gold);">2</div><div class="ftext">新ポータルにアクセス</div></div>
-          <div class="farrow">›</div>
-          <div class="flow-step"><div class="fnum" style="background: var(--gold);">3</div><div class="ftext">新アプリでコードを入力して復元</div></div>
-        </div>
-      </div>
-
-      <ol class="step-list">
-        <li class="step-item">
-          <div class="step-num" style="background: var(--gold);">1</div>
-          <div class="step-content">
-            <div class="step-title">旧サイト（Workers版）を開いてコードを発行する</div>
-            <div class="step-desc">
-              ① 以前使用していた旧ポータルのURL（<code>global-lingua-network.02wakabayashi21.workers.dev</code>）をブラウザで開きます。<br>
-              ② アプリ一覧から <span class="itag gold">⚡ Vocab Master</span> などの自作アプリを起動（開始）します。<br>
-              ③ アプリ画面右上にある <span class="itag blue">🔄 同期</span> ボタンを押し、<span class="itag">🔑 コードを新規発行</span> をクリックして表示される**「6桁の数字」**を控えます。
-            </div>
-          </div>
-        </li>
-        <li class="step-item">
-          <div class="step-num" style="background: var(--gold);">2</div>
-          <div class="step-content">
-            <div class="step-title">新ポータル（Pages版）を開き、IDで認証する</div>
-            <div class="step-desc">
-              ① 先生から配布された新しいポータルの専用URL（<code>gln-academic-portal.pages.dev</code>）を開きます。<br>
-              ② ページを開くと自動的にログインが行われ、画面上部が <span class="itag green">認証OK</span> になっていることを確認します。
-            </div>
-          </div>
-        </li>
-        <li class="step-item">
-          <div class="step-num" style="background: var(--gold);">3</div>
-          <div class="step-content">
-            <div class="step-title">新サイト側でコードを入力して履歴を復元する</div>
-            <div class="step-desc">
-              ① 新ポータルの画面から、再度 <span class="itag gold">⚡ Vocab Master</span> アプリを起動（開始）します。<br>
-              ② アプリ右上の <span class="itag blue">🔄 同期</span> ボタンを押し、下部の「引継ぎコードを入力して復元」欄に先ほどの**「6桁の数字」**を入力して、<span class="itag green">復元実行</span> をクリックします。<br>
-              ③ アプリが自動的に再読み込みされ、以前の学習履歴（進捗・履歴・ミス単語）がすべて新ドメイン側へ復元されます！
-            </div>
-          </div>
-        </li>
-      </ol>
-      
-      <div class="hl-blue" style="margin-top:14px">
-        <strong>💡 引き継ぎ後のバックアップについて</strong>
-        一度この引き継ぎを行えば、今後は新ポータル側で学習を完了するたびに、学習進捗やミスした単語などのデータがスプレッドシート（サーバー）に自動保存されるようになります。<br>
-        そのため、万が一ブラウザの履歴やキャッシュを削除したり、別の端末からアクセスしたりした場合でも、**先生から配布された専用URLを開くだけで最新の履歴が自動復元**され、再引き継ぎの手続きは不要になります。
-      </div>
     </div>
   </div>
 
@@ -588,6 +539,76 @@ footer span { color: var(--gold); }
         <strong>💡 ブックマークの重要性</strong>
         必ず、末尾に <code>?id=あなたのID</code> が含まれた状態のURLをブックマークに登録してください。このID付きURLが、あなた専用のログインキー（パスコード）の役割を果たします。
       </div>
+    </div>
+  </div>
+
+  <!-- ★追加：スマートフォンのホーム画面に追加する方法 ★ -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">📲</div>
+      <div class="card-header-title">スマートフォンのホーム画面に追加する方法</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:.85rem; color:var(--muted); margin-bottom:14px; line-height:1.75;">
+        毎日ポータルを開く際、メールやメッセージアプリからURLを探す手間を省くため、スマートフォンのホーム画面にアイコンとして追加（アプリ化）しておくことを強くおすすめします。
+      </p>
+      <div class="mat-grid-two">
+        <div class="mat-card" style="background: #fafbfe; border-color: #dce8f4; margin-bottom: 0;">
+          <div class="mat-card-name" style="display:flex; align-items:center; gap:6px;">🍎 iPhone (Safari)</div>
+          <div class="mat-card-meta" style="line-height: 1.7; font-size:.82rem;">
+            1. <span class="itag blue">Safari</span> で専用のログインURLを開きます。<br>
+            2. 画面下部にある **「共有アイコン」（四角から上矢印が飛び出しているマーク）** をタップします。<br>
+            3. メニューを下にスクロールし、**「ホーム画面に追加」** をタップします。<br>
+            4. 右上の「追加」を押すと、ホーム画面にアイコンが作成されます。
+          </div>
+        </div>
+        <div class="mat-card" style="background: #fafbfe; border-color: #dce8f4; margin-bottom: 0;">
+          <div class="mat-card-name" style="display:flex; align-items:center; gap:6px;">🤖 Android (Chrome)</div>
+          <div class="mat-card-meta" style="line-height: 1.7; font-size:.82rem;">
+            1. <span class="itag green">Chrome</span> で専用のログインURLを開きます。<br>
+            2. 画面右上にある **「メニューアイコン」（縦の3点リーダー「⋮」）** をタップします。<br>
+            3. メニューの中から **「ホーム画面に追加」**（または「アプリをインストール」）をタップします。<br>
+            4. ポップアップが表示されたら「追加」を押すと、ホーム画面にアイコンが作成されます。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ★手動同期（複数端末利用・緊急用）の手順カード ★ -->
+  <div class="card" style="border: 1px solid var(--border);">
+    <div class="card-header" style="background: #fafbfe; border-bottom: 1px solid var(--border);">
+      <div class="card-header-icon">🔄</div>
+      <div class="card-header-title">複数端末で学習データを同期したい場合（手動同期）</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size: .85rem; color: var(--muted); margin-bottom: 14px; line-height: 1.75;">
+        普段スマートフォンで進めている語彙マスターの履歴を、パソコンやタブレットに一時的に同期して学習したい場合や、万が一自動で履歴が復元されなかった場合は、アプリ内の **「同期機能（6桁のコード）」** を使用して手動で同期を行うことができます。
+      </p>
+      
+      <ol class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">元々使っていた端末でコードを発行する</div>
+            <div class="step-desc">
+              ① 普段学習している端末（スマホなど）でポータルから自作アプリ（ <span class="itag gold">⚡ Vocab Master</span> など）を起動します。<br>
+              ② 画面右上にある <span class="itag blue">🔄 同期</span> ボタンを押し、<span class="itag">🔑 コードを新規発行</span> をタップして表示される<strong>「6桁の数字」</strong>を控えます。
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">新しく使いたい端末側でコードを入力して同期する</div>
+            <div class="step-desc">
+              ① データを移したい新しい端末（PCなど）で、あなた専用のポータルURLを開き、アプリを起動します。<br>
+              ② アプリ右上の <span class="itag blue">🔄 同期</span> ボタンを押し、下部の入力欄に先ほどの<strong>「6桁の数字」</strong>を入力して、<span class="itag green">復元実行</span> をクリックします。<br>
+              ③ アプリが再読み込みされ、すべての学習データが同期されます。
+            </div>
+          </div>
+        </li>
+      </ol>
     </div>
   </div>
 
@@ -944,7 +965,7 @@ footer span { color: var(--gold); }
       </ol>
       <div class="hl-green" style="margin-top:14px">
         <strong>⚡ 連続入力モードについて</strong>
-        1科目目の登録が完了すると、試験名と日付の入力欄が**自動的に固定（ロック）**されます。科目、点数、順位、メモ欄のみを変更してスムーズに入力できます。別のテストの入力を新しく始めたい場合は、「変更する」ボタンをタップしてロックを解除してください。
+        1科目目の登録が完了すると、試験名と日付の入力欄が**自動的に固定（ロック）**されます。科目、点数、順位、メモ欄のみを変更してスムーズを入力できます。別のテストの入力を新しく始めたい場合は、「変更する」ボタンをタップしてロックを解除してください。
       </div>
     </div>
   </div>
@@ -1030,17 +1051,17 @@ footer span { color: var(--gold); }
 
   <div class="faq-item" onclick="toggleFaq(this)">
     <button class="faq-q">ポータルを開いたときに「認証エラー（赤枠）」になります <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">先生から配布されたURLに、あなた専用のIDが正しく含まれているか確認してください。ブラウザのアドレスバーに「?id=XXXX」という文字列がくっついている必要があります。IDに誤りがあるか、IDのついていない基本URLを開いている可能性があります。解決しない場合は先生に確認してください。</div>
+    <div class="faq-a">先生から配布された専用のアクセスURLに、あなた個人のIDが正しく含まれているか確認してください。ブラウザのアドレスバーに表示されているURLの末尾に「?id=XXXX」という文字列が連結されている必要があります。ID部分に表記ミスがあるか、IDの記述がない基本URLを開いている可能性があります。解決しない場合は先生に確認してください。</div>
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
     <button class="faq-q">教材の「▶ 開始」を押した際、「有効なIDを入力してください」という警告が表示されます <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">何らかの原因で自動ログインが外れてしまっています。ブラウザのURL欄（アドレスバー）を確認し、URLの末尾に「?id=ご自身のID」が含まれている状態でページを再読み込みしてください。</div>
+    <div class="faq-a">何らかの原因で自動ログインが解除されてしまっています。ブラウザのURL欄（アドレスバー）を確認し、URLの末尾に「?id=ご自身のID」が含まれている状態でページを再度読み込みしてください。</div>
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
     <button class="faq-q">「■ 完了記録」ボタンが押せません（グレーになっています） <span class="faq-arrow">▾</span></button>
-    <div class="faq-a">「▶ 開始」を押して教材サイトを立ち上げる前に、完了ボタンを押そうとしている状態です。まずは教材を学習するために「▶ 開始」ボタンを押してください。起動したのちに「■ 完了記録」ボタンがアクティブ（青色）になります。</div>
+    <div class="faq-a">「▶ 開始」を押して教材サイトを立ち上げる前に、完了ボタンを押しようとしている状態です。まずは教材を学習するために「▶ 開始」ボタンを押してください。起動したのちに「■ 完了記録」ボタンがアクティブ（青色）になります。</div>
   </div>
 
   <div class="faq-item" onclick="toggleFaq(this)">
